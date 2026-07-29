@@ -1,16 +1,26 @@
-# React + Vite
+# Portfolio Website — React (Props & Component Reusability)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Overview
+This is Day 2 of converting my portfolio website into React. Yesterday I broke the page into components. Today's task was to make those components reusable by passing data through **props** instead of hardcoding content inside each component.
 
-Currently, two official plugins are available:
+## Topics Covered
+- Props
+- Passing data between components
+- Component reusability
+- Clean project structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What Changed Today
+- Created a `data.js` file that holds all portfolio content (nav links, hero text, skills, projects, contact info, footer info) in one place.
+- Updated every section component to receive its content through props instead of defining it internally:
+  - `Navbar` → receives `links`
+  - `Hero` → receives `eyebrow`, `title`, `description`
+  - `Skills` → receives `skills` array + `learning` array
+  - `Projects` → receives `projects` array
+  - `Contact` → receives `intro`, `email`, `campus`, `regNo`
+  - `Footer` → receives `name`, `regNo`, `campus`, `campusLine2`
+- Created two new reusable components:
+  - `Button` — handles all buttons/links across the site with a `variant` prop
+  - `SectionTitle` — handles the repeated section heading pattern (eyebrow + title)
+- `App.jsx` is now the single place where data from `data.js` gets connected to components via props.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Project Structure
