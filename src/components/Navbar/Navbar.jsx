@@ -1,12 +1,4 @@
-const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
-];
-
-function Navbar() {
+function Navbar({ links }) {
   return (
     <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-neutral-200">
       <div className="max-w-6xl mx-auto flex items-center justify-between px-5 py-4">
@@ -15,7 +7,7 @@ function Navbar() {
         </a>
 
         <ul className="hidden md:flex items-center gap-1">
-          {navLinks.map((link) => (
+          {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
