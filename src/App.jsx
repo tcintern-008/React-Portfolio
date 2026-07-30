@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
 import About from './components/About/About';
@@ -18,16 +20,24 @@ import {
 } from './data';
 
 function App() {
+  const [darkMode, setDarkMode] = useState(false);
+
   return (
-    <div className="bg-white text-neutral-900 font-body font-light antialiased">
-      <Navbar links={navLinks} />
+    <div
+      className={`${darkMode ? 'dark' : ''} bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 font-body font-normal antialiased transition-colors duration-300`}
+    >
+      <Navbar
+        links={navLinks}
+        darkMode={darkMode}
+        onToggleTheme={() => setDarkMode(!darkMode)}
+      />
       <Hero
         eyebrow={heroData.eyebrow}
         title={heroData.title}
         description={heroData.description}
       />
       <main>
-        <About intro={aboutData.intro} />
+        <About short={aboutData.short} full={aboutData.full} />
         <Skills skills={skillsData} learning={learningList} />
         <Projects projects={projectsData} />
         <Contact

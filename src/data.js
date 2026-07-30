@@ -15,8 +15,10 @@ export const heroData = {
 };
 
 export const aboutData = {
-  intro:
-    "I'm a Computer Science student at COMSATS University Islamabad, Sahiwal Campus. I enjoy building things for the web — from clean layouts to smooth interactions. Currently exploring the full stack, one project at a time.",
+  short:
+    "I'm a Computer Science student at COMSATS University Islamabad, Sahiwal Campus. I enjoy building things for the web.",
+  full:
+    "I'm a Computer Science student at COMSATS University Islamabad, Sahiwal Campus. I enjoy building things for the web — from clean layouts to smooth interactions. Currently exploring the full stack, one project at a time, while interning as a software developer and working toward DevOps and data engineering long term.",
 };
 
 export const skillsData = [

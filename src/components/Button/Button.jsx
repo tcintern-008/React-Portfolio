@@ -1,22 +1,22 @@
-function Button({ children, href, variant = 'primary', type = 'button' }) {
+function Button({ children, href, variant = 'primary', type = 'button', onClick }) {
   const baseClasses =
-    'inline-flex items-center gap-2 px-7 py-3.5 rounded-lg text-sm font-medium transition';
+    'inline-flex items-center gap-2 px-6 py-3 rounded-md text-sm font-medium transition-colors duration-200';
 
   const variantClasses =
     variant === 'primary'
-      ? 'bg-accent text-neutral-900 hover:bg-accent2 hover:-translate-y-0.5'
-      : 'border border-neutral-300 hover:border-accent hover:text-accent';
+      ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 hover:bg-accent dark:hover:bg-accent dark:hover:text-white'
+      : 'border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:border-accent hover:text-accent';
 
   if (href) {
     return (
-      <a href={href} className={`${baseClasses} ${variantClasses}`}>
+      <a href={href} onClick={onClick} className={`${baseClasses} ${variantClasses}`}>
         {children}
       </a>
     );
   }
 
   return (
-    <button type={type} className={`${baseClasses} ${variantClasses}`}>
+    <button type={type} onClick={onClick} className={`${baseClasses} ${variantClasses}`}>
       {children}
     </button>
   );

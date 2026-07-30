@@ -1,16 +1,13 @@
-function ProjectCard({ number, title, desc, tags }) {
+function ProjectCard({ title, desc, tags }) {
   return (
-    <div className="group relative bg-neutral-50 border border-neutral-200 rounded-xl p-8 overflow-hidden hover:-translate-y-1 hover:border-accent/30 hover:shadow-xl transition">
-      <div className="font-display text-5xl font-extrabold text-neutral-200 mb-3 group-hover:text-accent/20 transition">
-        {number}
-      </div>
-      <h3 className="font-display font-bold text-lg mb-2">{title}</h3>
-      <p className="text-sm text-neutral-500 mb-5">{desc}</p>
+    <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-6 hover:border-accent/50 hover:shadow-sm transition">
+      <h3 className="font-display font-semibold text-base mb-2">{title}</h3>
+      <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-5 leading-relaxed">{desc}</p>
       <div className="flex flex-wrap gap-2">
         {tags.map((tag) => (
           <span
             key={tag}
-            className="text-xs font-medium text-accent bg-accent/10 border border-accent/20 px-3 py-1 rounded-full"
+            className="text-xs font-medium text-neutral-600 dark:text-neutral-300 bg-neutral-100 dark:bg-neutral-800 px-2.5 py-1 rounded-md"
           >
             {tag}
           </span>
